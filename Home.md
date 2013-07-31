@@ -19,6 +19,21 @@ We propose a mix of different open source project to store and use efficiently v
 
 	>The proposed solution has been tested on a multi-billions points cloud and is very efficient (hundreds of milliseconds to perform spatial/temporal intersection, compressed storage, 1 Billion points import in DB by hour, around 200k points/sec with full attributes (20) on output)
 
+##Summary##
+-----------
+
+1. [[How Pointcloud_in_db works?]] (short)
+2. [[How Pointcloud_in_db works?#how-does-it-works-detailled]] (detailled)
+	* Sending points to database
+	* getting points into temporary tables
+	* grouping temporary points into patch 
+	* getting points from the patch table
+3. [[How to install]]
+4. [[How to use (standard or default)]]
+5. [[How to tweak this project to your data usage]]
+6. [[technical details ]]
+7. [[Licences summary]]
+
 
 ### Why store large LIDAR data into a database? ###
 
@@ -41,22 +56,7 @@ A nex approach has been to put this point in Data Base and use advanced indexing
 |  Data Integrity & Management | [ ]        | [X]      |
 
 
-##Summary##
------------
 
-1. [[How Pointcloud_in_db works?]] (short)
-2. [[How Pointcloud_in_db works?#how-does-it-works-detailled]] (detailled)
-	* Sending points to database
-	* getting points into temporary tables
-	* grouping temporary points into patch 
-	* getting points from the patch table
-3. [[How to install]]
-4. [[How to use (standard or default)]]
-5. [[How to tweak this project to your data usage]]
-6. [[technical details ]]
-7. [[Licences summary]]
-
-Welcome to the Pointcloud_in_db wiki!
 
 
 
