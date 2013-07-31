@@ -78,3 +78,19 @@ __|patch table |__ __--->__ __|filtering on patch|__ __--->__ __| patch candidat
 		* We create indexes based on what we want to do with data
 	* querying for points :
 		* a query for points is in 2 parts. The first part is to find the patches that might contains the points we are interested in. The second part is to extract points from this patches and use it
+
+
+
+### Visualizing the patches/points in 2D/3D ###
+2D with QGIS :
+__|filtered points from Postgres|__ ---> __|Attributes we want|__ ---> __|unique id|__ ---> __|import as QGIS layer|__
+3D streaming with webgl Browser :
+__|filtered points from Postgres|__ ---> __|Attributes we want|__ ---> __|node.js|__ ---socket---> __|WebGL|__ ---> __|Display on Screen|__
+
+__|patch table |__ __--->__ __|filtering on patch|__ __--->__ __| patch candidates|__ __--->__ __| extraction of points from patch candidate|__ __--->__ __| filtering on points|__ __--->__ __| Point processing/ Visualization / editing ...|__    
+
+* Visualizing the patches/points in 2D/3D
+	* patch and points in 2D with qgis
+		* @TODO
+	* points in 3D with a WebGL browser
+		* @TODO
