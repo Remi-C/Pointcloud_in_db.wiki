@@ -1,4 +1,3 @@
-
 Welcom in Pointcloud_in_db project !
 
 This is a short project using several open source tools to store efficiently large point clouds in a postgres data base.
@@ -46,7 +45,7 @@ A nex approach has been to put this point in Data Base and use advanced indexing
 -----------
 
 1. [[How Pointcloud_in_db works?]] (short)
-2. How does it works by default (detailled)
+2. [[How Pointcloud_in_db works?#how-does-it-works-detailled]] (detailled)
 	* Sending points to database
 	* getting points into temporary tables
 	* grouping temporary points into patch 
