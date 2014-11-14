@@ -1,0 +1,50 @@
+#Point Cloud File As A Service#
+## Brief##
+We propose point cloud ascii ply file as a service.
+
+When you need points cloud, 
+ . you connect to the database
+ . you ask for it to the database,
+ . the database generate a ascii ply file
+ . you copy the file to your computer.
+
+The advantage system wise is .
+ - no more permanent ply files 
+ - (...)
+The advantages for the user is that the function to get ply files allows to
+ - get point by ply file name (old school style)
+ - get point by location (input= polygon)
+ - get only one pass (choose first, second ...) when the vehicle came several time
+ - get only the attributes you want (example : x,y,z,reflectance,time)
+ - reduce the number of points as you want (random filtering using voxels)
+ - powerfully filter the points like you want (height between -1 and 10, range < 12, num_echo =1 , etc...)
+
+
+## Tutorial ##
+
+1. Connect to the pointcloud server :
+  1.1 in a browser, copy/pst this url [http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&](http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&)
+  1.2 the user name is "postgres", click connect
+2. Ask the server to generate a point cloud file
+  2.1 Past this code into the sql editor
+	SELECT 
+	 rc_exportPlyFile_area( 
+		patch_table_name:='acquisition_tmob_012013.riegl_pcpatch_space'  -- 		'tmob_20140616.riegl_pcpatch_space' --'acquisition_tmob_012013.riegl_pcpatch_space'
+		,attributes_types_and_name  := 'float32 x,float32 y,float32 z,float32 reflectance'
+		,area_geom_l93_wkt:='POLYGON((651473 6861179,651465 6861181,651463 6861189,651465 6861197,651473 6861199,651480 6861197,651483 6861189,651480 6861181,651473 6861179))'
+		,u_range_chosen:=2
+		,where_point_text:= NULL
+		, output_file_path :=  '/ExportPointCloud/Demo_Export_Ascii_Ply.ply' 
+		, export_precision_digits:= 4
+		, max_points_per_patch :=800
+		, voxel_grid_size:=0.05);
+  2.2 Execute this function by clicking on the execute button "Lancer"
+3.Retrieve the generated file
+ 3.1 open an explorer windows
+  3.1.1 __WIN__ : past this into the path : `\\172.20.0.158\ExportPointCloud`
+  3.1.2 __UBUNTU__ : show the path (Ctrl+L), then past this `smb://172.20.0.158/exportpointcloud/`
+ 3.2 Copy Cut the file `Demo_Export_Ascii_Ply.ply` onto your computer
+4. Use the point cloud file
+ 4.1 Open the file with CloudCompare / MeshLab / text editor / QGIS / ...
+## Step by step ##
+## Function API ## 
