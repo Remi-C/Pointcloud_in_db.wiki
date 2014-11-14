@@ -33,17 +33,21 @@ The advantages for the user is that the function to get ply files allows to :
 2. Ask the server to generate a point cloud file
 
  - Past this code into the sql editor
-	SELECT 
-	 rc_exportPlyFile_area( 
-		patch_table_name:='acquisition_tmob_012013.riegl_pcpatch_space'  -- 		'tmob_20140616.riegl_pcpatch_space' --'acquisition_tmob_012013.riegl_pcpatch_space'
+	
+
+
+    SELECT rc_exportPlyFile_area( 
+		patch_table_name:='tmob_20140616.riegl_pcpatch_space'  
 		,attributes_types_and_name  := 'float32 x,float32 y,float32 z,float32 reflectance'
 		,area_geom_l93_wkt:='POLYGON((651473 6861179,651465 6861181,651463 6861189,651465 6861197,651473 6861199,651480 6861197,651483 6861189,651480 6861181,651473 6861179))'
 		,u_range_chosen:=2
-		,where_point_text:= NULL
+		,where_point_text:=  ' pc_get(pt,''range'')< 50 AND (abs(pc_get(pt,''z_origin'') - pc_get(pt,''z''))<10 ) AND pc_get(pt,''num_echo'')=1 ' 
 		, output_file_path :=  '/ExportPointCloud/Demo_Export_Ascii_Ply.ply' 
 		, export_precision_digits:= 4
 		, max_points_per_patch :=800
-		, voxel_grid_size:=0.05);
+		, voxel_grid_size:=0.05) AS num_points_written;
+
+
  - Execute this function by clicking on the execute button "Lancer"
 
 3. Retrieve the generated file
