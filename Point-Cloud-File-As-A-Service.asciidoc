@@ -11,6 +11,7 @@ When you need points cloud,
 The advantage system wise is .
  - no more permanent ply files 
  - (...)
+ 
 The advantages for the user is that the function to get ply files allows to
  - get point by ply file name (old school style)
  - get point by location (input= polygon)
@@ -23,10 +24,10 @@ The advantages for the user is that the function to get ply files allows to
 ## Tutorial ##
 
 1. Connect to the pointcloud server :
-  1.1 in a browser, copy/pst this url [http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&](http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&)
-  1.2 the user name is "postgres", click connect
+ - in a browser, copy/pst this url [http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&](http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&)
+ - the user name is "postgres", click connect
 2. Ask the server to generate a point cloud file
-  2.1 Past this code into the sql editor
+ - Past this code into the sql editor
 	SELECT 
 	 rc_exportPlyFile_area( 
 		patch_table_name:='acquisition_tmob_012013.riegl_pcpatch_space'  -- 		'tmob_20140616.riegl_pcpatch_space' --'acquisition_tmob_012013.riegl_pcpatch_space'
@@ -38,13 +39,15 @@ The advantages for the user is that the function to get ply files allows to
 		, export_precision_digits:= 4
 		, max_points_per_patch :=800
 		, voxel_grid_size:=0.05);
-  2.2 Execute this function by clicking on the execute button "Lancer"
+ - Execute this function by clicking on the execute button "Lancer"
 3.Retrieve the generated file
- 3.1 open an explorer windows
-  3.1.1 __WIN__ : past this into the path : `\\172.20.0.158\ExportPointCloud`
-  3.1.2 __UBUNTU__ : show the path (Ctrl+L), then past this `smb://172.20.0.158/exportpointcloud/`
- 3.2 Copy Cut the file `Demo_Export_Ascii_Ply.ply` onto your computer
+ -  open an explorer windows
+	-  __WIN__ : past this into the path : `\\172.20.0.158\ExportPointCloud`
+	-  __UBUNTU__ : show the path (Ctrl+L), then past this `smb://172.20.0.158/exportpointcloud/`
+ -  Copy Cut the file `Demo_Export_Ascii_Ply.ply` onto your computer
 4. Use the point cloud file
- 4.1 Open the file with CloudCompare / MeshLab / text editor / QGIS / ...
+ - Open the file with CloudCompare / MeshLab / text editor / QGIS / ...
+
+
 ## Step by step ##
 ## Function API ## 
