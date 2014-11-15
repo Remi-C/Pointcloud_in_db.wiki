@@ -64,4 +64,95 @@ The advantages for the user is that the function to get ply files allows to :
 
 
 ## Step by step ##
-## Function API ## 
+### 1.Connect to the pointcloud server ###
+
+Postgres is the major Open Source database, you have a lots of options to connect to it:
+
+ - GUI
+	- phpPgAdmin : [already installed on the server](http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&)
+	- psql : main Postgres Command line Interface 
+	- [PgAdmin3](http://www.pgadmin.org/?lang=fr_FR) the postgres GUI client
+	- [QGis]: useful GIS software, with a simple SQL window tool (http://qgis.org/en/site/)
+
+ - From programmation langage
+	- C/C++ : [libpq](http://www.postgresql.org/docs/current/static/libpq.html)
+	- python : [psycopg](http://www.psycopg.org/psycopg/docs/)
+	- R : [RpostgreSQL](http://cran.r-project.org/web/packages/RPostgreSQL/index.html) 
+
+
+The connection information are: 
+
+ - host=172.20.0.158
+ - database=test_pointcloud
+ - port=5432
+ - user=postgres
+
+
+### 2. Ask the server to generate a point cloud file ###
+
+You have essentially 4 options to get points out of the server, from simplest to more complex
+
+#### Using the proposed API ####
+1. Using the function to get point cloud by file name
+
+  SELECT rc_exportPlyFile_filename(
+		  patch_table_name 			:= 'tmob_20140616.riegl_pcpatch_space'  
+		, attributes_types_and_name	:= 'float32 x,float32 y,float32 z,float32 reflectance'
+		, file_name					:= '130116terMob2_2_LAMB93_000008.ply'
+		, where_point_text text		:= NULL
+		, output_file_path			:= '/ExportPointCloud/your_ply_file.ply'
+		, export_precision_digits	:= 3
+		, max_points_per_patch		:= -1
+		, voxel_grid_size			:= -1
+		); 
+
+2. Using the function to get point cloud by point location
+
+  SELECT rc_exportPlyFile_area(
+		  patch_table_name:='tmob_20140616.riegl_pcpatch_space'
+		, attributes_types_and_name := 'float32 x,float32 y,float32 z,float32 reflectance'
+		, area_geom_l93_wkt:='POLYGON((651473 6861179,651465 6861181,651463 6861189,651465 6861197,651473 6861199,651480 6861197,651483 6861189,651480 6861181,651473 6861179))'
+		, u_range_chosen:= 2
+		, where_point_text:= NULL
+		, output_file_path := '/ExportPointCloud/your_ply_file.ply'
+		, export_precision_digits:= 3
+		, max_points_per_patch := -1
+		, voxel_grid_size:=	-1
+	); 
+	
+3. Use the function to get point cloud by custom criteria
+
+__/!\ You should understand well SQL__
+
+ SELECT rc_exportPlyFile_with_where(
+		  patch_table_name:= 'tmob_20140616.riegl_pcpatch_space'
+		, attributes_types_and_name := 'float32 x,float32 y,float32 z,float32 reflectance'
+		, where_patch_text:='file_name = ''130116terMob2_2_LAMB93_000008.ply''  AND ST_Intersects(patchs.patch::geometry, ST_Transform(ST_GeomFromText(''POLYGON((651473 6861179,651465 6861181,651463 6861189,651465 6861197,651473 6861199,651480 6861197,651483 6861189,651480 6861181,651473 6861179)) '',931008),932012 ))=TRUE '
+		, u_range_chosen:= 2
+		, where_point_text:= 'pc_get(pt,''range'')< 50 AND (abs(pc_get(pt,''z_origin'') - pc_get(pt,''z''))<10 ) AND pc_get(pt,''num_echo'')=1 '
+		, output_file_path := '/ExportPointCloud/your_ply_file.ply'
+		, export_precision_digits:= 3
+		, max_points_per_patch :=-1
+		, voxel_grid_size:=-1
+		);
+
+#### Using custom codes ####
+
+
+Points are stored as patch in the base. Patch are simply group of points.
+ 
+The basic SQL to get patch and filter them is 
+
+	SELECT gid, patch
+	FROM tmob_20140616.riegl_pcpatch_space
+	WHERE ST_Intersects(patch::geometry, ...) = TRUE --spatial filtering, also possible to use ST_Within, ST_Dwithin, ST_Overlaps ...
+		AND Pc_NumPoints(patch) BETWEEN 10 AND 1000 -- filtering on the number of points per patch
+		AND rc_compute_range_for_a_patch(patch , 'gps_time') && numrange(13,14) --filtering on an attribute : other operators are possible (here : intersect)
+		AND ST_Area(patch::geometry) > 0.2 -- filtering on 2D BBox area
+		AND ST_Perimeter(patch::geometry) BETWEEN 2 AND 3.2 --filtering on BBox perimeter
+		AND upper(rc_compute_range_for_a_patch(patch , 'Z')) - lower(rc_compute_range_for_a_patch(patch , 'Z')) > 0.4 --filtering on BBox height
+		AND ST_Area(patch::geometry) * ( upper(rc_compute_range_for_a_patch(patch , 'Z')) - lower(rc_compute_range_for_a_patch(patch , 'Z')) ) -- 3D BBox volume
+		AND file_name = '130116terMob2_2_LAMB93_000008.ply' --simple filter on file name
+		AND file_name ILIKE E'.*TerMob.*_2.ply' --regexp on file name
+	
+The basic SQL options to transform a patch into points 
