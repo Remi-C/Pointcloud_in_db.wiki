@@ -9,36 +9,36 @@ We propose point cloud ascii ply file as a service.
 ## Advantages ##
 
 When you need points cloud, 
- . you connect to the database
- . you ask for it to the database,
- . the database generate a ascii ply file
- . you copy the file to your computer.
+ * you connect to the database
+ * you ask for it to the database,
+ * the database generate a ascii ply file
+ * you copy the file to your computer.
 
 The advantage system wise is : 
 
- - no more permanent ply files 
- - (...)
+ * no more permanent ply files 
+ * (...)
  
 The advantages for the user is that the function to get ply files allows to : 
 
- - get point by ply file name (old school style)
- - get point by location (input= polygon)
- - get only one pass (choose first, second ...) when the vehicle came several time
- - get only the attributes you want (example : x,y,z,reflectance,time)
- - reduce the number of points as you want (random filtering using voxels)
- - powerfully filter the points like you want (height between -1 and 10, range < 12, num_echo =1 , etc...)
+ * get point by ply file name (old school style)
+ * get point by location (input= polygon)
+ * get only one pass (choose first, second ...) when the vehicle came several time
+ * get only the attributes you want (example : x,y,z,reflectance,time)
+ * reduce the number of points as you want (random filtering using voxels)
+ * powerfully filter the points like you want (height between -1 and 10, range < 12, num_echo =1 , etc...)
 
 
 ## Tutorial ##
 
 1. Connect to the pointcloud server :
 
- - in a browser, copy/pst this url [http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&](http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&)
- - the user name is "postgres", click connect
+  * in a browser, copy/pst this url [http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&](http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&)
+  * the user name is "postgres", click connect
 
 2. Ask the server to generate a point cloud file
 
- - Past this code into the sql editor
+  * Past this code into the sql editor
 	
 
 ```sql
@@ -54,19 +54,19 @@ The advantages for the user is that the function to get ply files allows to :
 		, voxel_grid_size:=0.05) AS num_points_written;
 ```
 
- - Execute this function by clicking on the execute button "Lancer"
+  * Execute this function by clicking on the execute button "Lancer"
 
 3. Retrieve the generated file
 
- -  open an explorer windows
+  *  open an explorer windows
 
-     -  __WIN__ : past this into the path : `\\172.20.0.158\ExportPointCloud`
-     -  __UBUNTU__ : show the path (Ctrl+L), then past this `smb://172.20.0.158/exportpointcloud/`
- -  Copy Cut the file `Demo_Export_Ascii_Ply.ply` onto your computer
+    *  __WIN__ : past this into the path : `\\172.20.0.158\ExportPointCloud`
+    *  __UBUNTU__ : show the path (Ctrl+L), then past this `smb://172.20.0.158/exportpointcloud/`
+  *  Copy Cut the file `Demo_Export_Ascii_Ply.ply` onto your computer
 
 4. Use the point cloud file
 
- - Open the file with CloudCompare / MeshLab / text editor / QGIS / ...
+  * Open the file with CloudCompare / MeshLab / text editor / QGIS / ...
 
 
 ## Step by step ##
@@ -74,24 +74,22 @@ The advantages for the user is that the function to get ply files allows to :
 
 Postgres is the major Open Source database, you have a lots of options to connect to it:
 
- - GUI
-	- phpPgAdmin : [already installed on the server](http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&)
-	- psql : main Postgres Command line Interface 
-	- [PgAdmin3](http://www.pgadmin.org/?lang=fr_FR) the postgres GUI client
-	- [QGis]: useful GIS software, with a simple SQL window tool (http://qgis.org/en/site/)
+1. USing GUI
+  * phpPgAdmin : [already installed on the server](http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&)
+  * psql : main Postgres Command line Interface 
+  * [PgAdmin3](http://www.pgadmin.org/?lang=fr_FR) the postgres GUI client
+  * [QGis]: useful GIS software, with a simple SQL window tool (http://qgis.org/en/site/)
+2. From programmation langage
+  * C/C++ : [libpq](http://www.postgresql.org/docs/current/static/libpq.html)
+  * python : [psycopg](http://www.psycopg.org/psycopg/docs/)
+  * R : [RpostgreSQL](http://cran.r-project.org/web/packages/RPostgreSQL/index.html) 
 
- - From programmation langage
-	- C/C++ : [libpq](http://www.postgresql.org/docs/current/static/libpq.html)
-	- python : [psycopg](http://www.psycopg.org/psycopg/docs/)
-	- R : [RpostgreSQL](http://cran.r-project.org/web/packages/RPostgreSQL/index.html) 
 
-
-The connection information are: 
-
- - host=172.20.0.158
- - database=test_pointcloud
- - port=5432
- - user=postgres
+3. The connection information are: 
+  * host=172.20.0.158
+  * database=test_pointcloud
+  * port=5432
+  * user=postgres
 
 
 ### 2. Ask the server to generate a point cloud file ###
@@ -202,12 +200,12 @@ are:
 	FROM tmob_20140616.riegl_pcpatch_space, pc_explodes(patch) as pt
 ```
 
-Instead of ` pc_explodes(patch) `, one can also use other functions from [here](https://github.com/Remi-C/PPPP_utilities/blob/master/pointcloud/rc_explode.sql),
+Instead of   `pc_explodes(patch)`  , one can also use other functions from [here](https://github.com/Remi-C/PPPP_utilities/blob/master/pointcloud/rc_explode.sql),
 that is  :
 
-  - ` rc_ExplodeN(patch, N)` convert a patch to point, but keep only N first points of the patch 
-  - ` rc_ExplodeN_numbered(patch, N) `, keep only N first point in the right order, and return each point number, 
-  - ` rc_ExplodeN_grid(patch,N,voxel_size)` if the patch has less point than N, return all the point, else, round the point coordinate following voxel_size and return at max 1 random point per voxel
+  - `rc_ExplodeN(patch, N)` convert a patch to point, but keep only N first points of the patch 
+  - `rc_ExplodeN_numbered(patch, N)` , keep only N first point in the right order, and return each point number, 
+  - `rc_ExplodeN_grid(patch,N,voxel_size)` if the patch has less point than N, return all the point, else, round the point coordinate following voxel_size and return at max 1 random point per voxel
   
   
   
@@ -231,11 +229,15 @@ The command for this is `pc_get(point, attribute_name)`
 		
 You have several options to use this ascii ply file.
 
- - CloudCompare
- - Text Editor
- - QGis
- - MeshLab
- - WebGL-based viewer
- - RplyConvert : Convert to binary ply 
- - PCL : read/convert
- - Blender
+* visualization
+  - CloudCompare
+  - MeshLab
+  - QGis
+  - WebGL-based viewer
+  - Blender
+* check
+  - Text Editor
+* convert
+  - RplyConvert : Convert to binary ply 
+  - PCL : read/convert
+   
