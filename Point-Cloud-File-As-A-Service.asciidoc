@@ -5,9 +5,6 @@ We propose point cloud ascii ply file as a service.
 @TODO: put link to different parts 
  
 
-### <a name="head1234"></a>A Heading in this SO entry!
-
-[test of summary](head1234)
 
 ## Advantages ##
 
