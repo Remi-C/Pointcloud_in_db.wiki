@@ -17,14 +17,13 @@ The advantage system wise is :
  * no more permanent ply files 
  * (...)
  
-The advantages for the user is that the function to get ply files allows to : 
-
- * get point by ply file name (old school style)
- * get point by location (input= polygon)
- * get only one pass (choose first, second ...) when the vehicle came several time
- * get only the attributes you want (example : x,y,z,reflectance,time)
- * reduce the number of points as you want (random filtering using voxels)
- * powerfully filter the points like you want (height between -1 and 10, range < 12, num_echo =1 , etc...)
+* The advantages for the user is that the function to get ply files allows to : 
+  * get point by ply file name (old school style)
+  * get point by location (input= polygon)
+  * get only one pass (choose first, second ...) when the vehicle came several time
+  * get only the attributes you want (example : x,y,z,reflectance,time)
+  * reduce the number of points as you want (random filtering using voxels)
+  * powerfully filter the points like you want (height between -1 and 10, range < 12, num_echo =1 , etc...)
 
 
 ## Tutorial ##
@@ -224,11 +223,22 @@ The command for this is `pc_get(point, attribute_name)`
 ```
 
 ### Retrieve the generated file ###
-		
+
+If you use the custom API, the file is written in `/ExportPointCloud/your_file.ply` .
+
+
+If you access the server via command line or via a custom programm, you have 3 options : 
+
+  * use a `SELECT` statement, and get the result via the programm
+  * use a [cursor](http://www.postgresql.org/docs/current/static/plpgsql-cursors.html) to get the result line by line 
+  * use a [COPY statement](http://www.postgresql.org/docs/current/static/sql-copy.html) to directly write into a file 
+
+
+### Use the generated file ###		
 You have several options to use this ascii ply file.
 
 * visualization
-  - CloudCompare
+  - [ CloudCompare ]( http://www.cloudcompare.org/ )
   - MeshLab
   - QGis
   - WebGL-based viewer
