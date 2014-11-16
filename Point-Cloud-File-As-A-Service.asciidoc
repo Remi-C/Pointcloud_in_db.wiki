@@ -2,6 +2,12 @@
 ## Brief##
 We propose point cloud ascii ply file as a service.
 
+@TODO: put link to different parts
+
+[Advantages](Advantages)
+
+## Advantages ##
+
 When you need points cloud, 
  . you connect to the database
  . you ask for it to the database,
@@ -35,7 +41,7 @@ The advantages for the user is that the function to get ply files allows to :
  - Past this code into the sql editor
 	
 
-
+```sql
     SELECT rc_exportPlyFile_area( 
 		patch_table_name:='tmob_20140616.riegl_pcpatch_space'  
 		,attributes_types_and_name  := 'float32 x,float32 y,float32 z,float32 reflectance'
@@ -46,7 +52,7 @@ The advantages for the user is that the function to get ply files allows to :
 		, export_precision_digits:= 4
 		, max_points_per_patch :=800
 		, voxel_grid_size:=0.05) AS num_points_written;
-
+```
 
  - Execute this function by clicking on the execute button "Lancer"
 
@@ -95,6 +101,8 @@ You have essentially 4 options to get points out of the server, from simplest to
 #### Using the proposed API ####
 1. Using the function to get point cloud by file name
 
+
+```sql
   SELECT rc_exportPlyFile_filename(
 		  patch_table_name 			:= 'tmob_20140616.riegl_pcpatch_space'  
 		, attributes_types_and_name	:= 'float32 x,float32 y,float32 z,float32 reflectance'
@@ -105,9 +113,12 @@ You have essentially 4 options to get points out of the server, from simplest to
 		, max_points_per_patch		:= -1
 		, voxel_grid_size			:= -1
 		); 
+```
 
 2. Using the function to get point cloud by point location
 
+
+```sql
   SELECT rc_exportPlyFile_area(
 		  patch_table_name:='tmob_20140616.riegl_pcpatch_space'
 		, attributes_types_and_name := 'float32 x,float32 y,float32 z,float32 reflectance'
@@ -119,11 +130,15 @@ You have essentially 4 options to get points out of the server, from simplest to
 		, max_points_per_patch := -1
 		, voxel_grid_size:=	-1
 	); 
+
+```
 	
 3. Use the function to get point cloud by custom criteria
 
 __/!\ You should understand a bit SQL__
 
+
+```sql
  SELECT rc_exportPlyFile_with_where(
 		  patch_table_name:= 'tmob_20140616.riegl_pcpatch_space'
 		, attributes_types_and_name := 'float32 x,float32 y,float32 z,float32 reflectance'
@@ -135,6 +150,7 @@ __/!\ You should understand a bit SQL__
 		, max_points_per_patch :=-1
 		, voxel_grid_size:=-1
 		);
+```
 
 #### Using custom codes ####
 
@@ -147,6 +163,8 @@ For filtering, we can use a function that compute the min-max (this type is call
  
 The basic SQL to get patch and filter them is 
 
+
+```sql
 	SELECT gid, patch
 	FROM tmob_20140616.riegl_pcpatch_space
 	WHERE ST_Intersects(patch::geometry, ...) = TRUE --spatial filtering, also possible to use ST_Within, ST_Dwithin, ST_Overlaps ...
@@ -158,14 +176,31 @@ The basic SQL to get patch and filter them is
 		AND ST_Area(patch::geometry) * ( upper(rc_compute_range_for_a_patch(patch , 'Z')) - lower(rc_compute_range_for_a_patch(patch , 'Z')) ) -- 3D BBox volume
 		AND file_name = '130116terMob2_2_LAMB93_000008.ply' --simple filter on file name
 		AND file_name ILIKE E'.*TerMob.*_2.ply' --regexp on file name
-	
+                AND EXISTS ( --keeping only patch that are inside OpenDataParis "volume_bati" layer
+                     SELECT 1 
+                     FROM opdaris_corrected.volume_bati 
+                     WHERE ST_Intersects(patch::geometry,ST_transform(volume_bati.geom,932012))= TRUE )
+                AND NOT EXISTS ( --keeping only patch that are _outside_ OpenDataParis "jardin" layer
+                     SELECT 1 
+                     FROM opdaris_corrected.jardin 
+                     WHERE ST_Intersects(patch::geometry,ST_transform(jardin.geom,932012))= TRUE )
+                AND EXISTS ( --keeping only patches that are on the road according to BDTopo route layer
+                     SELECT 1 
+                     FROM bdtopo.route 
+                     WHERE ST_DWithin(patch::geometry,ST_transform(route.geom,932012), route.largeur*2)= TRUE )
+                AND EXISTS ( --keeping only patches that are inside a user defined area, editable in QGIS for instance
+                     SELECT 1 
+                     FROM public.my_export_area 
+                     WHERE ST_Intersects(patch::geometry,ST_transform(my_export_area.geom,932012))= TRUE )
+```
 
 The basic SQL options to transform a patch into points 
 are: 
 
+```sql
 	SELECT pt
 	FROM tmob_20140616.riegl_pcpatch_space, pc_explodes(patch) as pt
-
+```
 
 Instead of ` pc_explodes(patch) `, one can also use other functions from [here](https://github.com/Remi-C/PPPP_utilities/blob/master/pointcloud/rc_explode.sql),
 that is  :
@@ -180,6 +215,8 @@ The basic SQL options to filter points are based on attributes.
 So in order to filter points one has to get the attributes.
 The command for this is `pc_get(point, attribute_name)`
 
+
+```sql
 	SELECT pc_get(pt,'X'), pc_get(pt,'Y'), pc_get(pt,'Z'), pc_get(pt,'gps_time') --getting the coordinates X,Y,Z,time 
 	FROM tmob_20140616.riegl_pcpatch_space, pc_explodes(patch) as pt
 	WHERE 
@@ -188,7 +225,7 @@ The command for this is `pc_get(point, attribute_name)`
 		AND abs(pc_get(pt,'Z_origin') - pc_get(pt,'Z')) < 5 --basic composing to compute a function. Here point must have a height less than 5 meters
 		AND pc_get(pt,'reflectance') >= -20.3 
 		AND ST_Intersects(pt::geometry, ...) --spatial filtering on points 
-
+```
 
 ### Retrieve the generated file ###
 		
