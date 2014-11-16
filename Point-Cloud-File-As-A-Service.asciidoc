@@ -5,10 +5,12 @@ We propose point cloud ascii ply file as a service.
 @TODO: put link to different parts 
  
 Summary 
-  * [Advantages](https://github.com/Remi-C/Pointcloud_in_db/wiki/Point-Cloud-File-As-A-Service#advantages)
-  * [A very simple tutorial](https://github.com/Remi-C/Pointcloud_in_db/wiki/Point-Cloud-File-As-A-Service#tutorial) 
-  * [Detailes instructions, step by step](https://github.com/Remi-C/Pointcloud_in_db/wiki/Point-Cloud-File-As-A-Service#step-by-step)
-  * 
+
+  *  https://github.com/Remi-C/Pointcloud_in_db/wiki/Point-Cloud-File-As-A-Service#advantages[Advantages]
+  *  https://github.com/Remi-C/Pointcloud_in_db/wiki/Point-Cloud-File-As-A-Service#tutorial[A very simple tutorial]
+  *  https://github.com/Remi-C/Pointcloud_in_db/wiki/Point-Cloud-File-As-A-Service#step-by-step[__Very__ Detailed instructions, step by step]
+
+
 ## Advantages ##
 
 When you need points cloud, 
