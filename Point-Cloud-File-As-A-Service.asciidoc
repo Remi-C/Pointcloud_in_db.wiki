@@ -2,10 +2,8 @@
 ## Brief##
 We propose point cloud ascii ply file as a service.
 
-@TODO: put link to different parts
-
-[Advantages](Advantages)
-
+@TODO: put link to different parts 
+ 
 ## Advantages ##
 
 When you need points cloud, 
