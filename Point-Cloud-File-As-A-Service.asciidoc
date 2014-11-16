@@ -188,4 +188,17 @@ The command for this is `pc_get(point, attribute_name)`
 		AND abs(pc_get(pt,'Z_origin') - pc_get(pt,'Z')) < 5 --basic composing to compute a function. Here point must have a height less than 5 meters
 		AND pc_get(pt,'reflectance') >= -20.3 
 		AND ST_Intersects(pt::geometry, ...) --spatial filtering on points 
+
+
+### Retrieve the generated file ###
 		
+You have several options to use this ascii ply file.
+
+ - CloudCompare
+ - Text Editor
+ - QGis
+ - MeshLab
+ - WebGL-based viewer
+ - RplyConvert : Convert to binary ply 
+ - PCL : read/convert
+ - Blender
