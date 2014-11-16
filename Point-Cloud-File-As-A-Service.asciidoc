@@ -1,10 +1,16 @@
 #Point Cloud File As A Service#
 ## Brief##
-We propose point cloud ascii ply file as a service.
+We propose a new way to work with lidar data :  Point Cloud File As A Service.
 
-@TODO: put link to different parts 
- 
-Summary 
+- When you need points cloud, 
+  * you connect to the database
+  * you ask for it to the database,
+  * the database generate a ascii ply file
+  * you copy the file to your computer.
+  
+
+
+Summary
 
   *  https://github.com/Remi-C/Pointcloud_in_db/wiki/Point-Cloud-File-As-A-Service#advantages[Advantages]
   *  https://github.com/Remi-C/Pointcloud_in_db/wiki/Point-Cloud-File-As-A-Service#tutorial[A very simple tutorial]
@@ -13,11 +19,7 @@ Summary
 
 ## Advantages ##
 
-When you need points cloud, 
- * you connect to the database
- * you ask for it to the database,
- * the database generate a ascii ply file
- * you copy the file to your computer.
+
 
 The advantage system wise is : 
 
