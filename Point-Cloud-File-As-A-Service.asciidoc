@@ -39,7 +39,7 @@ The advantage system wise is :
 
 1. Connect to the pointcloud server :
 
-  * in a browser, copy/pst this url [http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&](http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&)
+  * in a browser, copy/pst this url http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&[http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud]
   * the user name is "data_reader", the password is "data_reader" click connect
 
 2. Ask the server to generate a point cloud file
@@ -81,14 +81,14 @@ The advantage system wise is :
 Postgres is the major Open Source database, you have a lots of options to connect to it:
 
 1. USing GUI
-  * phpPgAdmin : [already installed on the server](http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&)
+  * phpPgAdmin : http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&[already installed on the server]
   * psql : main Postgres Command line Interface 
-  * [PgAdmin3](http://www.pgadmin.org/?lang=fr_FR) the postgres GUI client
-  * [QGis]: useful GIS software, with a simple SQL window tool (http://qgis.org/en/site/)
+  * http://www.pgadmin.org/?lang=fr_FR[PgAdmin3] the postgres GUI client
+  * http://qgis.org/en/site/[QGis] : useful GIS software, with a simple SQL window tool 
 2. From programmation langage
-  * C/C++ : [libpq](http://www.postgresql.org/docs/current/static/libpq.html)
-  * python : [psycopg](http://www.psycopg.org/psycopg/docs/)
-  * R : [RpostgreSQL](http://cran.r-project.org/web/packages/RPostgreSQL/index.html) 
+  * C/C++ : http://www.postgresql.org/docs/current/static/libpq.html[libpq]
+  * python : http://www.psycopg.org/psycopg/docs/[psycopg]
+  * R : http://cran.r-project.org/web/packages/RPostgreSQL/index.html[RpostgreSQL] 
 
 
 3. The connection information are: 
@@ -206,7 +206,7 @@ are:
 	FROM tmob_20140616.riegl_pcpatch_space, pc_explodes(patch) as pt
 ```
 
-Instead of   `pc_explodes(patch)`  , one can also use other functions from [here](https://github.com/Remi-C/PPPP_utilities/blob/master/pointcloud/rc_explode.sql),
+Instead of   `pc_explodes(patch)`  , one can also use other functions from https://github.com/Remi-C/PPPP_utilities/blob/master/pointcloud/rc_explode.sql[here],
 that is  :
 
   - `rc_ExplodeN(patch, N)` convert a patch to point, but keep only N first points of the patch 
@@ -239,15 +239,15 @@ If you use the custom API, the file is written in `/ExportPointCloud/your_file.p
 If you access the server via command line or via a custom programm, you have 3 options : 
 
   * use a `SELECT` statement, and get the result via the programm
-  * use a [cursor](http://www.postgresql.org/docs/current/static/plpgsql-cursors.html) to get the result line by line 
-  * use a [COPY statement](http://www.postgresql.org/docs/current/static/sql-copy.html) to directly write into a file 
+  * use a http://www.postgresql.org/docs/current/static/plpgsql-cursors.html[cursor] to get the result line by line 
+  * use a http://www.postgresql.org/docs/current/static/sql-copy.html[COPY statement] to directly write into a file 
 
 
 ### Use the generated file ###		
 You have several options to use this ascii ply file.
 
 * visualization
-  - [ CloudCompare ]( http://www.cloudcompare.org/ )
+  - http://www.cloudcompare.org/[CloudCompare]
   - MeshLab
   - QGis
   - WebGL-based viewer
