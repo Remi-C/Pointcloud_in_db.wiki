@@ -40,7 +40,7 @@ The advantage system wise is :
 1. Connect to the pointcloud server :
 
   * in a browser, copy/pst this url [http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&](http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&)
-  * the user name is "postgres", click connect
+  * the user name is "data_reader", the password is "data_reader" click connect
 
 2. Ask the server to generate a point cloud file
 
@@ -95,7 +95,7 @@ Postgres is the major Open Source database, you have a lots of options to connec
   * host=172.20.0.158
   * database=test_pointcloud
   * port=5432
-  * user=postgres
+  * user=data_reader
 
 
 ### 2. Ask the server to generate a point cloud file ###
