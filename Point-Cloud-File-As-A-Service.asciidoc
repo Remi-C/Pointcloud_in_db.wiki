@@ -22,18 +22,18 @@ Summary
 
 
 
-The advantage system wise is : 
-
- * no more permanent ply files 
- * (...)
- 
-* The advantages for the user is that the function to get ply files allows to : 
+- The advantage system wise is : 
+  * no more permanent ply files 
+  * compression/standard/security/meta-data
+  * (...)
+- The advantages for the user is that the function to get ply files allows to : 
   * get point by ply file name (old school style)
   * get point by location (input= polygon)
   * get only one pass (choose first, second ...) when the vehicle came several time
   * get only the attributes you want (example : x,y,z,reflectance,time)
   * reduce the number of points as you want (random filtering using voxels)
   * powerfully filter the points like you want (height between -1 and 10, range < 12, num_echo =1 , etc...)
+  * use vector to filter your points ( points outside the Open Data Paris building AND close to BDTopo "route" layer)
 
 
 ## Tutorial ##
