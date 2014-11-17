@@ -40,7 +40,7 @@ Summary
 
 1. Connect to the pointcloud server :
 
-  * in a browser, copy/pst this url http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&[http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud]
+  * in a browser, copy/pst this url http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&[http://172.20.0.158/phppgadmin/database.php?subject=database&action=sql&new=1&server=localhost%3A5432%3Aallow&database=test_pointcloud]
   * the user name is "data_reader", the password is "data_reader" click connect
 
 2. Ask the server to generate a point cloud file
@@ -250,6 +250,7 @@ If you use the custom API, the file is written in `/ExportPointCloud/your_file.p
 If you access the server via command line or via a custom programm, you have 3 options : 
 
   * use a `SELECT` statement, and get the result via the programm
+    - for instance using phpPgAdmin you can directly download the result as csv
   * use a http://www.postgresql.org/docs/current/static/plpgsql-cursors.html[cursor] to get the result line by line 
   * use a http://www.postgresql.org/docs/current/static/sql-copy.html[COPY statement] to directly write into a file 
 
