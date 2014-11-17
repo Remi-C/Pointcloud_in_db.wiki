@@ -15,6 +15,7 @@ Summary
   *  https://github.com/Remi-C/Pointcloud_in_db/wiki/Point-Cloud-File-As-A-Service#advantages[Advantages]
   *  https://github.com/Remi-C/Pointcloud_in_db/wiki/Point-Cloud-File-As-A-Service#tutorial[A very simple tutorial]
   *  https://github.com/Remi-C/Pointcloud_in_db/wiki/Point-Cloud-File-As-A-Service#step-by-step[__Very__ Detailed instructions, step by step]
+  * https://github.com/Remi-C/Pointcloud_in_db/wiki/Point-Cloud-File-As-A-Service#functions-api[Function API and arguments explanation/examples]
 
 
 ## Advantages ##
