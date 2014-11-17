@@ -337,13 +337,14 @@ Details common to all functions :
   * `area_geom_l93_wkt`
     - A WKT polygon describing the 2D surface containing the 2D points we want  to output, in lambert 93 referential
 	- example : `'POLYGON((651473 6861179,651465 6861181,651463 6861189,651465 6861197,651473 6861199,651480 6861197,651483 6861189,651480 6861181,651473 6861179))'`
-	- NOTE : one could alos "cheat" and get all points in a given radius using `'ST_AsText(ST_Buffer(ST_GeomFromtext(''Point(651465 6861181)''),10))'`
+        - NOTE : You can easily generate such geometry using QGIS
+	- NOTE : one could also "cheat" and get all points in a given radius using `'ST_AsText(ST_Buffer(ST_GeomFromtext(''Point(651465 6861181)''),10))'`
   * `where_patch_text`  
     - this allows to pass filtering clauses on patches.
 	- detailed example is given in the "Step By Step part"
 	- a simple example : `'Pc_NumPoints(patch) BETWEEN 10 AND 1000 AND rc_compute_range_for_a_patch(patch , 'gps_time') && numrange(13,14)'` 
   * `u_range_chosen` 
-    - this parameter allows to chose which passage of the vehicle to output. (if negativ, output all). This is only usefull when the vehicle came several time at the place you want to export. 
+    - this parameter allows to chose which passage of the vehicle to output. (if negative, output all). This is only useful when the vehicle came several time at the place you want to export. 
 	- example : 1
   * `where_point_text` 
     -  some where arguments that can be used to filter the points of the file
@@ -357,7 +358,7 @@ Details common to all functions :
     - each attributes exported will have this number of digits after coma
 	- example : 3
   * `max_points_per_patch` 
-    - if a patch has more point than this, create voxels of size  voxel_grid_size and export max one point per voxel for this patch
+    - if a patch has more point than this, create voxels of size  voxel_grid_size and export max one point per voxel for this patch. If negative, disable : output all points per patch.
 	- example : `30000` is so that this filtering won't be triggered if the vehicle is faster than 1m/s (3.6km/h). `800` with a voxel_grid_size of `0.05` reduce significantly the number of points in the generated file
   * `voxel_grid_size` 
     - size of the voxel used when there is too much points per patch. 
