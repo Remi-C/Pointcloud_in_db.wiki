@@ -2,11 +2,11 @@
 ## Brief##
 We propose a new way to work with lidar data :  Point Cloud File As A Service.
 
-- When you need points cloud, 
+- You need points cloud ?  
   * you connect to the database
-  * you ask for it to the database,
+  * you ask for points with custom criterias,
   * the database generate a ascii ply file
-  * you copy the file to your computer.
+  * you copy the file to your computer! 
   
 
 
@@ -52,6 +52,7 @@ The advantage system wise is :
 			patch_table_name:='tmob_20140616.riegl_pcpatch_space'  
 			,attributes_types_and_name  := 'float32 x,float32 y,float32 z,float32 reflectance'
 			,area_geom_l93_wkt:='POLYGON((651473 6861179,651465 6861181,651463 6861189,651465 6861197,651473 6861199,651480 6861197,651483 6861189,651480 6861181,651473 6861179))'
+			,where_patch_text := 'pc_numpoints(patch)>100'
 			,u_range_chosen:=2
 			,where_point_text:=  ' pc_get(pt,''range'')< 50 AND (abs(pc_get(pt,''z_origin'') - pc_get(pt,''z''))<10 ) AND pc_get(pt,''num_echo'')=1 ' 
 			, output_file_path :=  '/ExportPointCloud/Demo_Export_Ascii_Ply.ply' 
@@ -63,7 +64,7 @@ The advantage system wise is :
   * Execute this function by clicking on the execute button "Lancer"
 
 3. Retrieve the generated file
-  *  open an explorer windows
+  *  open an explorer windows 
     -  __WIN__ : past this into the path : `\\172.20.0.158\ExportPointCloud` 
     -  __UBUNTU__ : show the path (Ctrl+L), then past this `smb://172.20.0.158/exportpointcloud/` 
   *  Copy Cut the file `Demo_Export_Ascii_Ply.ply` onto your computer
@@ -71,6 +72,13 @@ The advantage system wise is :
 4. Use the point cloud file
 
   * Open the file with CloudCompare / MeshLab / text editor / QGIS / ...
+  * For the moment GeoLabX doesn't read ASCII ply. A workaround is either to open it with CloudCompare and export it tpo binary ply, or
+    - open the file with GeoLabX, it will create a xml file. Close GeoLabX .
+    - Modify the XML file changing "plyarchive" to "ascii"
+    - Remove the ply header from the ply file (using tail -n X > file_without_header.csv, or with text editor)
+    - Open the xml file with GeoLabX
+
+
 
 
 ## Step by step ##
@@ -78,7 +86,7 @@ The advantage system wise is :
 
 Postgres is the major Open Source database, you have a lots of options to connect to it:
 
-1. USing GUI
+1. Using GUI
   * phpPgAdmin : http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&[already installed on the server]
   * psql : main Postgres Command line Interface 
   * http://www.pgadmin.org/?lang=fr_FR[PgAdmin3] the postgres GUI client
@@ -94,6 +102,7 @@ Postgres is the major Open Source database, you have a lots of options to connec
   * database=test_pointcloud
   * port=5432
   * user=data_reader
+  * password = data_reader
 
 
 ### 2. Ask the server to generate a point cloud file ###
@@ -109,7 +118,7 @@ You have essentially 4 options to get points out of the server, from simplest to
 		  patch_table_name 			:= 'tmob_20140616.riegl_pcpatch_space'  
 		, attributes_types_and_name	:= 'float32 x,float32 y,float32 z,float32 reflectance'
 		, file_name					:= '130116terMob2_2_LAMB93_000008.ply'
-		, where_point_text text		:= NULL
+		, where_point_text       	:= NULL
 		, output_file_path			:= '/ExportPointCloud/your_ply_file.ply'
 		, export_precision_digits	:= 3
 		, max_points_per_patch		:= -1
@@ -125,6 +134,7 @@ You have essentially 4 options to get points out of the server, from simplest to
 		  patch_table_name:='tmob_20140616.riegl_pcpatch_space'
 		, attributes_types_and_name := 'float32 x,float32 y,float32 z,float32 reflectance'
 		, area_geom_l93_wkt:='POLYGON((651473 6861179,651465 6861181,651463 6861189,651465 6861197,651473 6861199,651480 6861197,651483 6861189,651480 6861181,651473 6861179))'
+		, where_patch_text := NULL
 		, u_range_chosen:= 2
 		, where_point_text:= NULL
 		, output_file_path := '/ExportPointCloud/your_ply_file.ply'
@@ -164,13 +174,14 @@ For filtering, we can use a function that compute the min-max (this type is call
 
  
 The basic SQL to get patch and filter them is 
+(All this example can be used with the `rc_exportPlyFile_area` and `rc_exportPlyFile_with_where` function)
 
 
 ```sql
 	SELECT gid, patch
 	FROM tmob_20140616.riegl_pcpatch_space
 	WHERE ST_Intersects(patch::geometry, ...) = TRUE --spatial filtering, also possible to use ST_Within, ST_Dwithin, ST_Overlaps ...
-		AND Pc_NumPoints(patch) BETWEEN 10 AND 1000 -- filtering on the number of points per patch
+		AND Pc_NumPoints(patch) BETWEEN 10 AND 1000 -- filtering on the number of points per patch 
 		AND rc_compute_range_for_a_patch(patch , 'gps_time') && numrange(13,14) --filtering on an attribute : other operators are possible (here : intersect)
 		AND ST_Area(patch::geometry) > 0.2 -- filtering on 2D BBox area
 		AND ST_Perimeter(patch::geometry) BETWEEN 2 AND 3.2 --filtering on BBox perimeter
@@ -198,6 +209,7 @@ The basic SQL to get patch and filter them is
 
 The basic SQL options to transform a patch into points 
 are: 
+(all this example can be used with `rc_exportPlyFile_filename`  , `rc_exportPlyFile_area` and `rc_exportPlyFile_with_where` )
 
 ```sql
 	SELECT pt
@@ -255,4 +267,99 @@ You have several options to use this ascii ply file.
 * convert
   - RplyConvert : Convert to binary ply 
   - PCL : read/convert
-   
+
+
+
+
+## Functions API ##
+
+There is 2 functions that can be used by regular user.
+Here is a description of the functions, then a description of each parameter
+
+Details common to all functions : 
+ - it is possible to filter points returned using their attributes, see previous sections for examples
+ - __always prefer to filter patch rather than point__, for much better scaling!  
+ - When possible the points are ordered by time of acquisition
+ - User can use `time` and `range` attribute name, they are automatically converted to `gps_time` and `echo_range` (time and range being reserved word in SQL).
+
+### functions prototype ###
+
+ * This function is made to easily retrieve points corresponding to one original ply file.
+  So without filtering the number of points will be 3 millions or less ( __exactly__ identical to original ply file) .
+  
+
+	```sql
+	  SELECT rc_exportPlyFile_filename(
+			  patch_table_name  
+			, attributes_types_and_name  
+			, file_name  
+			, where_point_text  
+			, output_file_path 
+			, export_precision_digits  
+			, max_points_per_patch  
+			, voxel_grid_size  
+			); 
+	```
+	 
+  * This function is made to export all points that are at a given position. More exactly, all points that are within a given surface, given by a polygon. One can also filter the patch , the points, and when the vehicle acquired several time the place, which passage to select (1st, second ...)
+
+	```sql
+	  SELECT rc_exportPlyFile_area(
+	    patch_table_name 
+	    , attributes_types_and_name 
+	    , area_geom_l93_wkt 
+        , where_patch_text 
+	    , u_range_chosen 
+		, where_point_text 
+		, output_file_path  
+		, export_precision_digits 
+		, max_points_per_patch 
+		, voxel_grid_size 
+		); 
+
+	```
+
+### Function arguments ###
+
+ Here are the functions arguments, described and typed, along with examples
+
+  * `patch_table_name`  
+    - which acquisition you want to use, available : TMob 2013 or 2014 
+	- values :  `'acquisition_tmob_012013.riegl_pcpatch_space'` or `'tmob_20140616.riegl_pcpatch_space'` 
+  * `attributes_types_and_name`
+    - list of comma separated attributes, ply header style (without the "property")
+	- example : `float64 GPS_time,float32 x,float32 y,float32 z,float32 reflectance`  fuul attributes :  `float64 GPS_time,float32 x_sensor,float32 y_sensor,float32 z_sensor,float32 x_origin_sensor,float32 y_origin_sensor,float32 z_origin_sensor,float32 x,float32 y,float32 z,float32 x_origin,float32 y_origin,float32 z_origin,float32 range,float32 theta,float32 phi,uint8 num_echo,uint8 nb_of_echo,float32 amplitude,float32 reflectance,float32 deviation` 
+  * `file_name`
+    - name of the original ply file , this depends on the acquisition
+	- example : `'130116terMob2_2_LAMB93_000008.ply'` or `'140616Paris0616_0110_LAMB93_000001.ply'`
+  * `area_geom_l93_wkt`
+    - A WKT polygon describing the 2D surface containing the 2D points we want  to output, in lambert 93 referential
+	- example : `'POLYGON((651473 6861179,651465 6861181,651463 6861189,651465 6861197,651473 6861199,651480 6861197,651483 6861189,651480 6861181,651473 6861179))'`
+	- NOTE : one could alos "cheat" and get all points in a given radius using `'ST_AsText(ST_Buffer(ST_GeomFromtext(''Point(651465 6861181)''),10))'`
+  * `where_patch_text`  
+    - this allows to pass filtering clauses on patches.
+	- detailed example is given in the "Step By Step part"
+	- a simple example : `'Pc_NumPoints(patch) BETWEEN 10 AND 1000 AND rc_compute_range_for_a_patch(patch , 'gps_time') && numrange(13,14)'` 
+  * `u_range_chosen` 
+    - this parameter allows to chose which passage of the vehicle to output. (if negativ, output all). This is only usefull when the vehicle came several time at the place you want to export. 
+	- example : 1
+  * `where_point_text` 
+    -  some where arguments that can be used to filter the points of the file
+	- detailed examples are given in the "Step By Step part"
+	- a simple example : `'pc_get(pt,'z') <@ numrange(2.2,4.3) 
+		AND  (abs(pc_get(pt,'Z_origin') - pc_get(pt,'Z')) < 5) '`
+  * `output_file_path` 
+    - where the generated file is going to be written , along with it's name
+	- It __must__ be in the `/ExportPointCloud` folder if you want to be able to access it wia network share
+  * `export_precision_digits` 
+    - each attributes exported will have this number of digits after coma
+	- example : 3
+  * `max_points_per_patch` 
+    - if a patch has more point than this, create voxels of size  voxel_grid_size and export max one point per voxel for this patch
+	- example : `30000` is so that this filtering won't be triggered if the vehicle is faster than 1m/s (3.6km/h). `800` with a voxel_grid_size of `0.05` reduce significantly the number of points in the generated file
+  * `voxel_grid_size` 
+    - size of the voxel used when there is too much points per patch. 
+	- Example : `0.01` (1cm)
+	  
+
+	 
