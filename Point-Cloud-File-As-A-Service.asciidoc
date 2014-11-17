@@ -63,11 +63,9 @@ The advantage system wise is :
   * Execute this function by clicking on the execute button "Lancer"
 
 3. Retrieve the generated file
-
   *  open an explorer windows
-
-    *  __WIN__ : past this into the path : `\\172.20.0.158\ExportPointCloud`
-    *  __UBUNTU__ : show the path (Ctrl+L), then past this `smb://172.20.0.158/exportpointcloud/`
+    -  __WIN__ : past this into the path : `\\172.20.0.158\ExportPointCloud` 
+    -  __UBUNTU__ : show the path (Ctrl+L), then past this `smb://172.20.0.158/exportpointcloud/` 
   *  Copy Cut the file `Demo_Export_Ascii_Ply.ply` onto your computer
 
 4. Use the point cloud file
