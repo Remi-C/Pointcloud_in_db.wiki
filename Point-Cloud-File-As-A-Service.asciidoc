@@ -5,7 +5,7 @@ We propose a new way to work with lidar data :  Point Cloud File As A Service.
 - You need points cloud ?  
   * you connect to the database
   * you ask for points with custom criterias,
-  * the database generate a ascii ply file
+  * the database generate a __ascii ply__ file or a __binary ply__ file
   * you copy the file to your computer! 
   
 
@@ -57,6 +57,7 @@ Summary
 			,u_range_chosen:=2
 			,where_point_text:=  ' pc_get(pt,''range'')< 50 AND (abs(pc_get(pt,''z_origin'') - pc_get(pt,''z''))<10 ) AND pc_get(pt,''num_echo'')=1 ' 
 			, output_file_path :=  '/ExportPointCloud/Demo_Export_Ascii_Ply.ply' 
+                        , output_as_binary := TRUE
 			, export_precision_digits:= 4
 			, max_points_per_patch :=800
 			, voxel_grid_size:=0.05) AS num_points_written;
@@ -73,7 +74,10 @@ Summary
 4. Use the point cloud file
 
   * Open the file with CloudCompare / MeshLab / text editor / QGIS / ...
-  * For the moment GeoLabX doesn't read ASCII ply. A workaround is either to open it with CloudCompare and export it tpo binary ply, or
+  * For the moment GeoLabX doesn't read ASCII ply. However you can simply choose the option to export the file as binary (default behavior).
+
+* If you really really want to work with GeoLabX ans ascii file: 
+  * A workaround is either to open it with CloudCompare and export it tpo binary ply, or
     - open the file with GeoLabX, it will create a xml file. Close GeoLabX .
     - Modify the XML file changing "plyarchive" to "ascii"
     - Remove the ply header from the ply file (using tail -n X > file_without_header.csv, or with text editor)
@@ -121,6 +125,7 @@ You have essentially 4 options to get points out of the server, from simplest to
 		, file_name					:= '130116terMob2_2_LAMB93_000008.ply'
 		, where_point_text       	:= NULL
 		, output_file_path			:= '/ExportPointCloud/your_ply_file.ply'
+                ,output_as_binary := TRUE
 		, export_precision_digits	:= 3
 		, max_points_per_patch		:= -1
 		, voxel_grid_size			:= -1
@@ -139,6 +144,7 @@ You have essentially 4 options to get points out of the server, from simplest to
 		, u_range_chosen:= 2
 		, where_point_text:= NULL
 		, output_file_path := '/ExportPointCloud/your_ply_file.ply'
+                , output_as_binary := TRUE
 		, export_precision_digits:= 3
 		, max_points_per_patch := -1
 		, voxel_grid_size:=	-1
@@ -159,6 +165,7 @@ __/!\ You should understand a bit SQL__
 		, u_range_chosen:= 2
 		, where_point_text:= 'pc_get(pt,''range'')< 50 AND (abs(pc_get(pt,''z_origin'') - pc_get(pt,''z''))<10 ) AND pc_get(pt,''num_echo'')=1 '
 		, output_file_path := '/ExportPointCloud/your_ply_file.ply'
+                , output_as_binary := TRUE
 		, export_precision_digits:= 3
 		, max_points_per_patch :=-1
 		, voxel_grid_size:=-1
@@ -297,6 +304,7 @@ Details common to all functions :
 			, file_name  
 			, where_point_text  
 			, output_file_path 
+                        , output_as_binary
 			, export_precision_digits  
 			, max_points_per_patch  
 			, voxel_grid_size  
@@ -314,6 +322,7 @@ Details common to all functions :
 	    , u_range_chosen 
 		, where_point_text 
 		, output_file_path  
+                , output_as_binary 
 		, export_precision_digits 
 		, max_points_per_patch 
 		, voxel_grid_size 
@@ -353,7 +362,10 @@ Details common to all functions :
 		AND  (abs(pc_get(pt,'Z_origin') - pc_get(pt,'Z')) < 5) '`
   * `output_file_path` 
     - where the generated file is going to be written , along with it's name
-	- It __must__ be in the `/ExportPointCloud` folder if you want to be able to access it wia network share
+    - It __must__ be in the `/ExportPointCloud` folder if you want to be able to access it wia network share
+  * `output_as_binary`
+    - shall the file be written in binary ply (little endian) or ascii ply.
+    - example : `TRUE`, `FALSE` 
   * `export_precision_digits` 
     - each attributes exported will have this number of digits after coma
 	- example : 3
