@@ -40,7 +40,7 @@ Summary
 
 1. Connect to the pointcloud server :
 
-  * in a browser, copy/pst this url http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&[http://172.20.0.158/phppgadmin/database.php?subject=database&action=sql&new=1&server=localhost%3A5432%3Aallow&database=test_pointcloud]
+  * in a browser, copy/pst this url http://172.16.3.50/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&[http://172.16.3.50/phppgadmin/database.php?subject=database&action=sql&new=1&server=localhost%3A5432%3Aallow&database=test_pointcloud]
   * the user name is "data_reader", the password is "data_reader" click connect
 
 2. Ask the server to generate a point cloud file
@@ -67,8 +67,8 @@ Summary
 
 3. Retrieve the generated file
   *  open an explorer windows 
-    -  __WIN__ : past this into the path : `\\172.20.0.158\ExportPointCloud` 
-    -  __UBUNTU__ : show the path (Ctrl+L), then past this `smb://172.20.0.158/exportpointcloud/` 
+    -  __WIN__ : past this into the path : `\\172.16.3.50\ExportPointCloud` 
+    -  __UBUNTU__ : show the path (Ctrl+L), then past this `smb://172.16.3.50/exportpointcloud/` 
   *  Copy Cut the file `Demo_Export_Ascii_Ply.ply` onto your computer
 
 4. Use the point cloud file
@@ -92,7 +92,7 @@ Summary
 Postgres is the major Open Source database, you have a lots of options to connect to it:
 
 1. Using GUI
-  * phpPgAdmin : http://172.20.0.158/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&[already installed on the server]
+  * phpPgAdmin : http://172.16.3.50/phppgadmin/redirect.php?subject=database&server=localhost%3A5432%3Aallow&database=test_pointcloud&[already installed on the server]
   * psql : main Postgres Command line Interface 
   * http://www.pgadmin.org/?lang=fr_FR[PgAdmin3] the postgres GUI client
   * http://qgis.org/en/site/[QGis] : useful GIS software, with a simple SQL window tool 
@@ -103,7 +103,7 @@ Postgres is the major Open Source database, you have a lots of options to connec
 
 
 3. The connection information are: 
-  * host=172.20.0.158
+  * host=172.16.3.50
   * database=test_pointcloud
   * port=5432
   * user=data_reader
